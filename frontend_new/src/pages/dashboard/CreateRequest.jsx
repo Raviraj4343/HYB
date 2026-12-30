@@ -25,8 +25,17 @@ export default function CreateRequest() {
     expiryDuration: '24'
   });
   const [selectedFiles, setSelectedFiles] = useState([]);
+  const [previewUrls, setPreviewUrls] = useState([]);
   const [showModerationModal, setShowModerationModal] = useState(false);
   const [moderationReason, setModerationReason] = useState('');
+
+  useEffect(() => {
+    const urls = selectedFiles.map((file) => URL.createObjectURL(file));
+    setPreviewUrls(urls);
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [selectedFiles]);
 
   useEffect(() => {
     if (currentUser?.phone) {
@@ -257,11 +266,9 @@ export default function CreateRequest() {
                 {/* Previews */}
                 {selectedFiles.length > 0 && (
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 pt-2">
-                    {selectedFiles.map((file, index) => {
-                      const url = URL.createObjectURL(file);
-                      return (
-                        <div key={index} className="relative aspect-square rounded-xl overflow-hidden border border-white/10 group">
-                          <img src={url} alt="upload preview" className="h-full w-full object-cover" />
+                    {selectedFiles.map((file, index) => (
+                        <div key={`${file.name}-${file.lastModified}-${index}`} className="relative aspect-square rounded-xl overflow-hidden border border-white/10 group">
+                          <img src={previewUrls[index]} alt="upload preview" className="h-full w-full object-cover" />
                           <button
                             type="button"
                             onClick={() => removeFile(index)}
@@ -270,8 +277,7 @@ export default function CreateRequest() {
                             <X className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                      );
-                    })}
+                    ))}
                   </div>
                 )}
               </div>

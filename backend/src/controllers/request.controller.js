@@ -437,7 +437,7 @@ const deleteRequest = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, {}, "Request deleted successfully"));
 });
 
-const getRequestStats = async (req, res) => {
+const getRequestStats = asyncHandler(async (req, res) => {
   const activeRequests = await Request.countDocuments({
     status: { $in: ["open", "in-progress"] }
   });
@@ -448,7 +448,7 @@ const getRequestStats = async (req, res) => {
       activeRequests,
     },
   });
-};
+});
 
 const adminDeleteRequest = asyncHandler(async (req, res) => {
   const request = await Request.findById(req.params.id).populate("requestedBy", "fullName userName");
@@ -458,12 +458,14 @@ const adminDeleteRequest = asyncHandler(async (req, res) => {
   }
 
   const moderationReason = req.body?.reason?.trim() || "Removed by super admin";
-  const chat = await Chat.findOne({ request: request._id });
+  const chats = await Chat.find({ request: request._id });
 
-  if (chat) {
-    await Message.deleteMany({ chat: chat._id });
-    await Chat.deleteOne({ _id: chat._id });
-    emitChatListRefresh(chat.participants);
+  if (chats.length > 0) {
+    const chatIds = chats.map((chat) => chat._id);
+    const affectedParticipants = chats.flatMap((chat) => chat.participants || []);
+    await Message.deleteMany({ chat: { $in: chatIds } });
+    await Chat.deleteMany({ _id: { $in: chatIds } });
+    emitChatListRefresh(affectedParticipants);
   }
 
   await Request.deleteOne({ _id: request._id });

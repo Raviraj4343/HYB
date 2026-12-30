@@ -22,7 +22,7 @@ const requestSchema = new mongoose.Schema({
   category: {
     type: String,
     enum: REQUEST_CATEGORIES,
-    default: "General"
+    default: "other"
   },
   images: {
     type: [String],

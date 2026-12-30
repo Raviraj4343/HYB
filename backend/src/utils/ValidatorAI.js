@@ -249,8 +249,14 @@ const _ruleBasedMarketplaceValidation = ({ title, description, category, listing
   const compact = text.replace(/\s+/g, '');
   const blockedTerms = [
     'sex', 'porn', 'nude', 'drugs', 'weed', 'ganja', 'alcohol', 'weapon',
-    'gun', 'knife', 'escort', 'casino', 'betting', 'hack', 'stolen', 'Condom', 'prostitute', 'escort', 'adult', 'xxx', 'gambling', 'illegal', 'scam', 'fraud', 'fake', 'troll', 'spam', 'test', 'joke', 'gibberish', 'nonsense', 'random letters', 'hi', 'hello'
+    'gun', 'knife', 'escort', 'casino', 'betting', 'hack', 'stolen', 'condom',
+    'prostitute', 'adult', 'xxx', 'gambling', 'illegal', 'scam', 'fraud', 'fake',
+    'troll', 'spam', 'test', 'joke', 'gibberish', 'nonsense', 'random letters',
+    'hi', 'hello'
   ];
+
+  const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const matchesBlockedTerm = (term) => new RegExp(`\\b${escapeRegex(term)}\\b`, 'i').test(text);
 
   if (!title?.trim() || !description?.trim()) {
     return { isSpamOrIrrelevant: true, reasoning: 'Missing title or description.' };
@@ -258,7 +264,7 @@ const _ruleBasedMarketplaceValidation = ({ title, description, category, listing
   if (title.trim().length < 3 || description.trim().length < 10) {
     return { isSpamOrIrrelevant: true, reasoning: 'The listing is too short to be useful.' };
   }
-  if (blockedTerms.some((term) => text.includes(term))) {
+  if (blockedTerms.some(matchesBlockedTerm)) {
     return { isSpamOrIrrelevant: true, reasoning: 'The listing appears to contain prohibited or inappropriate content.' };
   }
   if (/https?:\/\/|www\.|\.com|\.in/.test(text)) {

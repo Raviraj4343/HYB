@@ -3,12 +3,17 @@ import { DB_NAME } from "../constants.js"
 
 const connectToDatabase = async () => {
     try{
+        if (!process.env.MONGODB_URI) {
+            throw new Error("MONGODB_URI is not configured");
+        }
+
         const connectionInstance = await mongoose.connect(process.env.MONGODB_URI,{
             dbName: DB_NAME,
             // Connection pool and timeouts tuned for higher concurrency
             maxPoolSize: Number(process.env.MONGODB_MAX_POOL_SIZE || 20),
             serverSelectionTimeoutMS: 5000,
             socketTimeoutMS: 45000,
+            family: Number(process.env.MONGODB_FAMILY || 4),
         });
         console.log("\n Connected to MongoDB", `${connectionInstance.connection.host}`);
 
@@ -44,8 +49,12 @@ const connectToDatabase = async () => {
         //     process.exit(0);
         // });
     }catch(error){
-        console.error("Failed to connect to MongoDB",);  
-        process.exit(1);
+        console.error("Failed to connect to MongoDB:", {
+            name: error?.name,
+            code: error?.code,
+            message: error?.message
+        });
+        throw error;
     }
 };
 

@@ -87,8 +87,17 @@ function ListingForm({ initialListing, onClose }) {
   const [form, setForm] = useState(emptyForm);
   const [existingImages, setExistingImages] = useState([]);
   const [files, setFiles] = useState([]);
+  const [filePreviewUrls, setFilePreviewUrls] = useState([]);
   const [moderationReason, setModerationReason] = useState('');
   const isEditing = Boolean(initialListing?._id);
+
+  useEffect(() => {
+    const urls = files.map((file) => URL.createObjectURL(file));
+    setFilePreviewUrls(urls);
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [files]);
 
   useEffect(() => {
     if (!initialListing) {
@@ -228,8 +237,8 @@ function ListingForm({ initialListing, onClose }) {
                   </div>
                 ))}
                 {files.map((file, index) => (
-                  <div key={`${file.name}-${index}`} className="relative aspect-square overflow-hidden rounded-xl border border-white/10">
-                    <img src={URL.createObjectURL(file)} alt="New listing" className="h-full w-full object-cover" />
+                  <div key={`${file.name}-${file.lastModified}-${index}`} className="relative aspect-square overflow-hidden rounded-xl border border-white/10">
+                    <img src={filePreviewUrls[index]} alt="New listing" className="h-full w-full object-cover" />
                     <button type="button" onClick={() => setFiles((current) => current.filter((_, fileIndex) => fileIndex !== index))} className="absolute right-1 top-1 rounded-full bg-black/70 p-1 text-white"><X className="h-3.5 w-3.5" /></button>
                   </div>
                 ))}

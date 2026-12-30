@@ -1,7 +1,15 @@
 import dotenv from "dotenv";
-dotenv.config({ path: "./.env" });
+import path from "path";
+import { fileURLToPath } from "url";
 import {v2 as cloudinary} from 'cloudinary';
 import fs from 'fs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+    dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+}
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -54,7 +62,7 @@ const deleteFromCloudinary = async(imageUrl) => {
         const result = await cloudinary.uploader.destroy(publicId);
         console.log("Cloudinary delete:", result);
     }catch(error){
-        console.log("Cloudinary upload error:",error.message);
+        console.log("Cloudinary delete error:",error.message);
     }
 };
 

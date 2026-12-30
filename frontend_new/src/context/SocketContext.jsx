@@ -22,7 +22,7 @@ export const SocketProvider = ({ children }) => {
 
     if (user) {
       const url = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-      const baseUrl = url.replace(/\/api\/v1\/?$/, '');
+      const baseUrl = url.replace(/\/api\/v1\/?$/, '').replace(/\/+$/, '');
       const token = localStorage.getItem('accessToken');
 
       newSocket = io(baseUrl, {
