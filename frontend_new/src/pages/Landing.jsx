@@ -1,126 +1,335 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, HelpCircle, Users, Mail, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Bell,
+  Globe,
+  HelpCircle,
+  Mail,
+  MessageSquare,
+  ShieldCheck,
+  Store,
+  UserCheck,
+  Users,
+  X,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AppLogo } from '@/components/ui/AppLogo';
+
+const platformFeatures = [
+  {
+    title: 'Help Requests',
+    description: 'Post or pick up notes, medicine, food, and campus tasks fast.',
+    icon: HelpCircle,
+    iconStyle: 'bg-primary/15 text-primary border-primary/20',
+  },
+  {
+    title: 'Marketplace',
+    description: 'Buy, sell, borrow, and lend books, gadgets, cycles, and gear.',
+    icon: Store,
+    iconStyle: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+  },
+  {
+    title: 'Real-time Chat',
+    description: 'Private 1-to-1 messaging with image sharing and read receipts.',
+    icon: MessageSquare,
+    iconStyle: 'bg-violet-500/10 text-violet-400 border-violet-500/20',
+  },
+  {
+    title: 'Global Chat',
+    description: 'Shared campus room for quick questions and announcements.',
+    icon: Globe,
+    iconStyle: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
+  },
+  {
+    title: 'Live Alerts',
+    description: 'Instant notifications for offers, deals, and status updates.',
+    icon: Bell,
+    iconStyle: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+  },
+  {
+    title: 'Peer Directory',
+    description: 'Discover students, browse profiles, and track help streaks.',
+    icon: Users,
+    iconStyle: 'bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/20',
+  },
+  {
+    title: 'AI Moderation',
+    description: 'Filters spam, unsafe listings, and validates user reports.',
+    icon: ShieldCheck,
+    iconStyle: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+  },
+  {
+    title: 'Verified Campus',
+    description: 'Email-verified accounts with role-based safety controls.',
+    icon: UserCheck,
+    iconStyle: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
+  },
+];
+
+const steps = [
+  {
+    step: '01',
+    title: 'Verify & join',
+    description: 'Create your account and verify your email in seconds to unlock the campus network.',
+  },
+  {
+    step: '02',
+    title: 'Post or browse',
+    description: 'Request help, offer a hand, or list items to sell and borrow on the marketplace.',
+  },
+  {
+    step: '03',
+    title: 'Chat & resolve',
+    description: 'Coordinate privately in real time and mark tasks complete once you are done.',
+  },
+];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+};
 
 export default function Landing() {
   const [isAboutOpen, setIsAboutOpen] = React.useState(false);
   const [isContactOpen, setIsContactOpen] = React.useState(false);
 
   return (
-    <div className="min-h-screen min-h-dvh bg-background flex flex-col relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-20 -left-20 w-[50%] h-[50%] bg-primary/20 rounded-full mix-blend-screen filter blur-[120px]" />
-        <div className="absolute -bottom-20 -right-20 w-[50%] h-[50%] bg-purple-500/20 rounded-full mix-blend-screen filter blur-[120px]" />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.12] mix-blend-overlay" />
+    <div className="min-h-screen min-h-dvh bg-background text-foreground flex flex-col relative overflow-x-hidden">
+      {/* Subtle Background */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-[0.035]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+            maskImage: 'radial-gradient(ellipse 75% 55% at 50% 0%, #000 35%, transparent 100%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 75% 55% at 50% 0%, #000 35%, transparent 100%)',
+          }}
+        />
+        <div className="absolute left-1/2 -top-40 h-[460px] w-[780px] -translate-x-1/2 rounded-full bg-primary/15 blur-[130px]" />
       </div>
 
       {/* Navigation */}
-      <header className="relative z-10 w-full border-b border-white/10 bg-background/50 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      <header className="sticky top-0 z-20 w-full border-b border-white/[0.06] bg-background/75 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <AppLogo to="/" size="sm" />
-          <div className="flex items-center gap-2 sm:gap-4">
-            <Link to="/login" className="text-sm font-medium text-muted-foreground hover:text-white transition-colors hidden sm:block">
-              Sign In
+
+          <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
+            <a href="#features" className="hover:text-white transition-colors">
+              Features
+            </a>
+            <a href="#how-it-works" className="hover:text-white transition-colors">
+              How it works
+            </a>
+            <button
+              type="button"
+              onClick={() => setIsAboutOpen(true)}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              About
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              to="/login"
+              className="px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-white transition-colors"
+            >
+              Sign in
             </Link>
-            <Button asChild size="sm" className="rounded-full shadow-lg shadow-primary/20 text-sm">
-              <Link to="/register">
-                <span className="hidden sm:inline">Get Started</span>
-                <span className="sm:hidden">Sign Up</span>
-              </Link>
+            <Button
+              asChild
+              size="sm"
+              className="rounded-lg h-9 px-4 text-sm font-medium shadow-sm shadow-primary/20"
+            >
+              <Link to="/register">Get started</Link>
             </Button>
-            <Link to="/login" className="sm:hidden text-sm font-medium text-muted-foreground hover:text-white transition-colors">
-              Sign In
-            </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <main className="flex-1 relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 py-12 sm:py-20 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto space-y-6 sm:space-y-8"
-        >
-          <div className="inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs sm:text-sm font-medium text-primary backdrop-blur-sm">
-            <span className="flex h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-primary mr-2 animate-pulse"></span>
-            Student Community Platform
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-white tracking-tight leading-[1.1]">
-            A community where students{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">
-              help & learn together
-            </span>
-          </h1>
-
-          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Welcome to <strong className="text-white">Help Your Buddy</strong>. Whether you're stuck on a problem or want to share your knowledge, this is the place to connect with your peers.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2">
-            <Button asChild size="lg" className="h-12 sm:h-14 px-6 sm:px-8 text-sm sm:text-base rounded-full shadow-xl shadow-primary/20 w-full sm:w-auto">
-              <Link to="/register">
-                Join the Community <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="h-12 sm:h-14 px-6 sm:px-8 text-sm sm:text-base rounded-full border-white/20 bg-white/5 hover:bg-white/10 text-white w-full sm:w-auto backdrop-blur-sm">
-              <Link to="/login">Sign In</Link>
-            </Button>
-          </div>
-        </motion.div>
-
-        {/* Feature Cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="w-full max-w-5xl mx-auto mt-16 sm:mt-24 lg:mt-32 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 text-left px-0"
-        >
-          <div className="rounded-2xl sm:rounded-[2rem] border border-white/10 bg-white/5 p-6 sm:p-8 backdrop-blur-md hover:bg-white/10 transition-colors">
-            <div className="mb-4 sm:mb-6 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-primary/20 text-primary">
-              <HelpCircle className="h-6 w-6 sm:h-7 sm:w-7" />
+      <main className="flex-1 relative z-10 w-full">
+        {/* Hero */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-16 sm:pb-20 text-center">
+          <motion.div
+            initial={fadeUp.initial}
+            animate={fadeUp.animate}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="max-w-3xl mx-auto"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-xs font-medium text-zinc-300 mb-7">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              Built for campus communities
             </div>
-            <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3">Ask for Help</h3>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Stuck on an assignment or a project? Post your challenge and let your peers offer guidance and solutions in real time.
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-semibold text-white tracking-[-0.03em] leading-[1.08]">
+              Peer help, marketplace &amp; chat{' '}
+              <span className="bg-gradient-to-r from-primary via-violet-400 to-purple-300 bg-clip-text text-transparent">
+                in one clean space
+              </span>
+            </h1>
+
+            <p className="mt-5 sm:mt-6 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
+              Help Your Buddy connects students to request support, trade essentials, and message securely—all moderated for a safe campus experience.
+            </p>
+
+            <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="h-11 px-6 rounded-xl text-sm font-medium shadow-lg shadow-primary/20 w-full sm:w-auto"
+              >
+                <Link to="/register">
+                  Create free account
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="h-11 px-6 rounded-xl text-sm font-medium border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-zinc-200 w-full sm:w-auto"
+              >
+                <Link to="/login">Sign in to workspace</Link>
+              </Button>
+            </div>
+
+            <p className="mt-6 text-xs text-zinc-500 tracking-wide">
+              Email-verified accounts &middot; Real-time Socket.IO &middot; AI safety filters
+            </p>
+          </motion.div>
+        </section>
+
+        {/* Features Grid */}
+        <section id="features" className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+          <div className="max-w-xl mb-8 sm:mb-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+              Platform
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-display font-semibold tracking-tight text-white">
+              Everything your campus needs
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-muted-foreground">
+              Focused tools built for fast peer coordination without the noise.
             </p>
           </div>
 
-          <div className="rounded-2xl sm:rounded-[2rem] border border-white/10 bg-white/5 p-6 sm:p-8 backdrop-blur-md hover:bg-white/10 transition-colors">
-            <div className="mb-4 sm:mb-6 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-purple-500/20 text-purple-400">
-              <Users className="h-6 w-6 sm:h-7 sm:w-7" />
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4"
+          >
+            {platformFeatures.map(({ title, description, icon: Icon, iconStyle }) => (
+              <div
+                key={title}
+                className="group rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 transition-all duration-200 hover:bg-white/[0.05] hover:border-white/[0.15]"
+              >
+                <div
+                  className={`mb-4 flex h-9 w-9 items-center justify-center rounded-lg border ${iconStyle}`}
+                >
+                  <Icon className="h-4 w-4" />
+                </div>
+                <h3 className="text-sm font-semibold text-white mb-1.5 tracking-tight">
+                  {title}
+                </h3>
+                <p className="text-[13px] text-muted-foreground leading-relaxed">
+                  {description}
+                </p>
+              </div>
+            ))}
+          </motion.div>
+        </section>
+
+        {/* How It Works */}
+        <section id="how-it-works" className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+          <div className="rounded-3xl border border-white/[0.07] bg-white/[0.02] p-6 sm:p-10">
+            <div className="max-w-lg mb-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+                Workflow
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-display font-semibold tracking-tight text-white">
+                How it works
+              </h2>
             </div>
-            <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3">Help Others</h3>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Share your expertise, connect with peers, and earn your reputation by helping those who need it most.
-            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+              {steps.map(({ step, title, description }) => (
+                <div key={step} className="relative flex flex-col gap-2">
+                  <span className="text-xs font-mono font-medium text-primary/90 tracking-widest">
+                    {step}
+                  </span>
+                  <h3 className="text-base font-semibold text-white tracking-tight">{title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </motion.div>
+        </section>
+
+        {/* Closing CTA */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
+          <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-transparent px-6 py-12 sm:px-12 sm:py-14 text-center">
+            <div className="pointer-events-none absolute left-1/2 -bottom-24 h-56 w-[480px] -translate-x-1/2 rounded-full bg-primary/15 blur-[100px]" />
+            <div className="relative z-10 max-w-xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-display font-semibold tracking-tight text-white">
+                Ready to join your campus network?
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-muted-foreground">
+                Start asking, helping, and trading with verified peers in under a minute.
+              </p>
+              <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <Button asChild className="h-10 px-6 rounded-xl text-sm font-medium w-full sm:w-auto">
+                  <Link to="/register">
+                    Get started free
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => setIsContactOpen(true)}
+                  className="h-10 px-5 rounded-xl text-sm text-muted-foreground hover:text-white w-full sm:w-auto"
+                >
+                  Contact us
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
-      {/* Footer / Bottom Navbar */}
-      <footer className="relative z-10 border-t border-white/10 bg-background/50 backdrop-blur-md mt-20 py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Help Your Buddy. All rights reserved.</p>
+      {/* Footer */}
+      <footer className="relative z-10 border-t border-white/[0.06] bg-background/60 backdrop-blur-md py-7">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <div className="flex items-center gap-3">
+            <AppLogo to="/" size="sm" />
+            <span className="text-white/15">|</span>
+            <span>&copy; {new Date().getFullYear()} All rights reserved.</span>
+          </div>
           <div className="flex items-center gap-6">
-            <button 
+            <button
+              type="button"
               onClick={() => setIsAboutOpen(true)}
-              className="hover:text-white transition-colors font-medium cursor-pointer"
+              className="hover:text-white transition-colors cursor-pointer"
             >
               About Us
             </button>
-            <button 
+            <button
+              type="button"
               onClick={() => setIsContactOpen(true)}
-              className="hover:text-white transition-colors font-medium cursor-pointer"
+              className="hover:text-white transition-colors cursor-pointer"
             >
               Contact
             </button>
+            <Link to="/login" className="hover:text-white transition-colors">
+              Sign in
+            </Link>
           </div>
         </div>
       </footer>
@@ -128,38 +337,41 @@ export default function Landing() {
       {/* Modals */}
       <AnimatePresence>
         {isAboutOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsAboutOpen(false)}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
           >
-            <motion.div 
-              initial={{ scale: 0.95, opacity: 0 }}
+            <motion.div
+              initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#0e0c15]/90 border border-white/15 rounded-3xl p-8 max-w-md w-full relative shadow-2xl backdrop-blur-xl"
+              className="bg-[#0d0d12] border border-white/10 rounded-2xl p-7 max-w-md w-full relative shadow-2xl"
             >
-              <button 
+              <button
+                type="button"
                 onClick={() => setIsAboutOpen(false)}
-                className="absolute top-5 right-5 text-muted-foreground hover:text-white transition-colors"
+                aria-label="Close modal"
+                className="absolute top-4 right-4 rounded-lg p-1.5 text-muted-foreground hover:text-white hover:bg-white/5 transition-colors"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
               <div className="flex flex-col items-center text-center space-y-4">
-                <img 
-                  src="/Ravi%20Raj.jpeg" 
-                  alt="Ravi Raj" 
-                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-primary/30 shadow-xl shadow-primary/20"
+                <img
+                  src="/Ravi%20Raj.jpeg"
+                  alt="Ravi Raj"
+                  className="w-24 h-24 rounded-full object-cover border-2 border-primary/30 shadow-lg"
                 />
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-semibold text-white font-display">About the Creator</h3>
-                  <p className="text-xs sm:text-sm text-primary/80 font-medium mt-1">Ravi Raj</p>
+                  <h3 className="text-xl font-semibold text-white font-display">About the Creator</h3>
+                  <p className="text-xs text-primary font-medium mt-1">Ravi Raj</p>
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  I built <strong className="text-white">Help Your Buddy</strong> to provide a collaborative space for students to share knowledge, solve challenges, and learn together.
+                  I built <strong className="text-white font-medium">Help Your Buddy</strong> to give students a trusted, distraction-free space to share knowledge, trade essentials, and support each other.
                 </p>
               </div>
             </motion.div>
@@ -167,40 +379,43 @@ export default function Landing() {
         )}
 
         {isContactOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsContactOpen(false)}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
           >
-            <motion.div 
-              initial={{ scale: 0.95, opacity: 0 }}
+            <motion.div
+              initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#0e0c15]/90 border border-white/15 rounded-3xl p-8 max-w-md w-full relative shadow-2xl backdrop-blur-xl"
+              className="bg-[#0d0d12] border border-white/10 rounded-2xl p-7 max-w-md w-full relative shadow-2xl"
             >
-              <button 
+              <button
+                type="button"
                 onClick={() => setIsContactOpen(false)}
-                className="absolute top-5 right-5 text-muted-foreground hover:text-white transition-colors"
+                aria-label="Close modal"
+                className="absolute top-4 right-4 rounded-lg p-1.5 text-muted-foreground hover:text-white hover:bg-white/5 transition-colors"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
               <div className="flex flex-col items-center text-center space-y-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/20 text-primary">
-                  <Mail className="h-6 w-6" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/15 text-primary">
+                  <Mail className="h-5 w-5" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-semibold text-white font-display">Contact</h3>
+                <h3 className="text-xl font-semibold text-white font-display">Contact</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Have questions, suggestions, or want to contribute? Reach out directly via email.
+                  Have questions, feedback, or want to contribute? Reach out directly via email.
                 </p>
-                <a 
-                  href="mailto:raviraj06112005@gmail.com" 
-                  className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium text-base transition-colors group mt-2"
+                <a
+                  href="mailto:raviraj06112005@gmail.com"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-primary hover:bg-white/[0.08] transition-colors"
                 >
                   raviraj06112005@gmail.com
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
             </motion.div>
